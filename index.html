@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globevia | Explore the World!</title>
+    
+    <!----- CSS ----->
+    <link rel="stylesheet" href="style.css">
+
+    <!----- GOOGLE FONT ----->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+</head>
+<body>
+
+<!----- TO TOP BUTTON ----->
+<a href="#content" class="to-top-btn" title="Back to input form">
+    <span class="material-symbols-outlined">arrow_circle_up</span>
+</a>
+
+<!----- NAVBAR ----->
+<nav class="navbar">
+
+    <h3>
+        <a href="">Globevia</a>
+    </h3>
+    
+    <div class="theme-mode">
+    
+        <button type="button" class="theme-button" tabindex="0">
+            <span class="material-symbols-outlined light-icon theme-icon">light_mode</span>
+            <span class="material-symbols-outlined dark-icon theme-icon">dark_mode</span>
+        </button>
+
+    </div>
+
+</nav>
+
+<header class="hero">
+    
+    <div class="hero-title">
+
+        <h1 class="hero-tagline">Explore the world, discover more</h1>
+
+        <p class="hero-caption">Discover information about countries around the world</p>
+
+        <a href="#content" class="hero-btn">Explore Now!</a>
+
+    </div>
+
+    <div class="hero-img">
+        <img src="img/map.png" alt="Hero Image">
+    </div>
+
+</header>
+
+<main class="content" id="content">
+
+    <div class="input">
+
+        <form>
+            <span class="material-symbols-outlined search-icon">search</span>
+            <input type="text" class="country-input" placeholder="Search for a country...">
+        </form>
+
+        <div class="sort-filter">
+
+            <select name="region" class="region-filter">
+                <option value="all">Filter by Region</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="Americas">Americas</option>
+                <option value="Africa">Africa</option>
+            </select>
+    
+            <div class="sortir">
+
+                <select name="sort-by" class="sort">
+                    <option value="country">Sort by Country</option>
+                    <option value="population">Sort by Population</option>
+                </select>
+
+                <span class="material-symbols-outlined asc-desc-btn" role="button" tabindex="0" title="Sort Descending" data-direction="asc">straight</span>
+
+            </div>
+            
+        </div>
+
+    </div>
+
+    <div class="countries-list-container">
+
+        <div class="total-country"></div>
+        
+        <div class="countries-list hide"></div>
+
+        <div class="loading hide">
+            <div class="loading-spinner"></div>
+            <div class="loading-text"></div>
+        </div>
+
+        <div class="error hide"></div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    
+    <div class="main-footer">
+
+        <div class="section-1">
+            <h2>Globevia</h2>
+            <p>Discover countries around the world. Explore country information through a simple and interactive experience.</p>
+        </div>
+    
+        <div class="section-2">
+    
+            <h3>Built With</h3>
+
+            <div class="tech-stack">
+
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+
+            </div>
+    
+        </div>
+
+    </div>
+
+    <div class="secondary-footer">
+
+        <div class="sf-container">
+            <p class="copyright">&copy; 2026 Globevia.</p>
+            <p class="provided">Country data provided by <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">countries.dev</a></p>
+        </div>
+
+    </div>
+
+</footer>
+
+<div class="overlay">
+
+    <div class="modal">
+    
+        <div class="modal-header">
+    
+            <div class="modal-header-container">
+                <h3 class="header-country-name"></h3>
+    
+                <button type="button" class="modal-close-btn">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+    
+        </div>
+    
+        <div class="modal-body">
+
+            <img src="" alt="" class="data-country-flag" loading="lazy"></img>
+
+            <a href="" target="_blank" rel="noopener noreferrer" class="data-country-maps">
+                Open Maps <span class="material-symbols-outlined">open_in_new</span>
+            </a> 
+
+            <div class="data-country">
+
+                <div class="data-country-name modal-country-info"><b>Country:</b> <p></p></div>
+
+                <div class="data-country-region modal-country-info"><b>Region:</b> <p></p></div>
+
+                <div class="data-country-subregion modal-country-info"><b>Subregion:</b> <p></p></div>
+
+                <div class="data-country-capital modal-country-info"><b>Capital:</b> <p></p></div>
+
+                <div class="data-country-population modal-country-info"><b>Population:</b> <p></p></div>
+
+                <div class="data-country-languages modal-country-info"><b>Languages:</b> <p></p></div>
+
+                <div class="data-country-timezones modal-country-info"><b>Timezones:</b> <p></p></div>
+
+                <div class="data-country-borders modal-country-info"><b>Borders:</b> <p></p></div>
+
+            </div>
+
+        </div>
+    
+    </div>
+</div>
+
+<!----- JAVASCRIPT ----->
+<script src="script.js"></script>
+
+</body>
+</html>

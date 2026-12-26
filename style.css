@@ -4,9 +4,11 @@
     box-sizing: border-box;
 }
 
+/***** ROOT STYLE & CSS VARIABLES (FOR LIGHT MODE) *****/
 :root {
     scroll-behavior: smooth;
     scroll-padding-top: 50px;
+
     --navbar-bg: rgba(221, 221, 221, 0.83);
     --navbar-brand-color: #000;
     --navbar-brand-color-hover: #333;
@@ -69,6 +71,7 @@
     --footer-link-color-hover: #175421;
 }
 
+/***** ROOT CSS VARIABLES (FOR DARK MODE) *****/
 :root.dark {
     --navbar-bg: rgba(39, 39, 39, 0.85);
     --navbar-brand-color: #e3e3e3;
@@ -130,18 +133,14 @@
     --footer-tech-stack-bg: #373737;
     --footer-tech-stack-color: #949494;
     --footer-link-color-hover: #3f9b4f;
-    
 }
 
+/***** BODY STYLE *****/
 body {
     font-family: Arial, Helvetica, sans-serif;
-    /* min-height: 2000px; */
 }
 
-/* body.overlay {
-    background-color: rgba(0, 0, 0, 0.7);
-    } */
-    
+/***** NAVBAR *****/
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -151,7 +150,6 @@ body {
     width: 100%;
     height: 65px;
     padding: 0 1.6rem;
-    /* outline: 1px solid transparent; */
     background-color: var(--navbar-bg);
     backdrop-filter: blur(14px) saturate(120%);
     -webkit-backdrop-filter: blur(14px) saturate(120%);
@@ -160,16 +158,9 @@ body {
 
 .navbar.is-scroll {
     outline: var(--navbar-scroll-outline);
-    /* border-bottom: 1px solid rgba(194, 193, 193, 0.5); */
     background-color: var(--navbar-bg);
-    /* background-color: rgba(77, 77, 77, 0.83); */
     box-shadow: var(--navbar-shadow);
-    /* border: none; */
 }
-
-/* .navbar.dark {
-    background-color: rgba(67, 67, 67, 0.8);
-} */
 
 .navbar h3 a {
     text-decoration: none;
@@ -182,6 +173,7 @@ body {
     color: var(--navbar-brand-color-hover);
 }
 
+/***** HERO *****/
 .hero {
     display: flex;
     flex-direction: column;
@@ -233,6 +225,7 @@ body {
     background-color: #167e27;
 }
 
+/***** MAIN CONTENT *****/
 .content {
     display: flex;
     flex-direction: column;
@@ -290,17 +283,16 @@ body {
     appearance: base-select;
     width: 175px;
     text-align: left;
-    /* text-align-last: center; */
     border-radius: 5px;
     border: var(--dropdown-border);
     box-shadow: var(--input-shadow);
     background-color: var(--input-bg);
     color: var(--text-tertiary);
     padding: 0.8rem 0.4rem;
-    /* line-height: 1.5; */
     cursor: pointer;
 }
 
+/***** CUSTOM STYLE FOR DROPDOWN *****/
 .region-filter::picker(select),
 .sort::picker(select) {
     appearance: base-select;
@@ -354,6 +346,8 @@ body {
     background-color: var(--dropdown-option-checked);
     font-weight: 600;
 }
+/***** END CUSTOM STYLE FOR DROPDOWN *****/
+
 
 .sortir {
     display: flex;
@@ -371,17 +365,12 @@ body {
 }
 
 .asc-desc-btn {
-    /* padding: 0.5rem 0.6rem; */
-    /* border: 1.5px solid #188b2b; */
-    /* border-radius: 5px; */
-    /* background-color: transparent; */
     cursor: pointer;
     color: var(--asc-desc-btn-color);
     transition: color 0.2s;
 }
 
 .asc-desc-btn:hover {
-    /* background-color: #188b2b; */
     color: var(--asc-desc-btn-hover-color);
 }
 
@@ -389,8 +378,8 @@ body {
     transform: rotate(180deg);
 }
 
+/***** COUNTRIES LIST STYLE *****/
 .countries-list-container {
-    /* background-color: antiquewhite; */
     padding: 2rem 0;
 }
 
@@ -405,7 +394,6 @@ body {
 .countries-list.no-search {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    /* background-color: aqua; */
     text-align: center;
 }
 
@@ -425,7 +413,6 @@ body {
 .country-flag {
     width: 100%;
     aspect-ratio: 16 / 9;
-    /* background-color: aqua; */
 }
 
 .country-flag img {
@@ -464,7 +451,7 @@ body {
     color: var(--country-data-color);
 }
 
-.see-detail {
+.view-detail {
     border: var(--country-card-btn-border);
     width: max-content;
     padding: 0.5rem 0.6rem;
@@ -477,13 +464,13 @@ body {
     transition: 0.2s;
 }
 
-.see-detail:hover {
+.view-detail:hover {
     background-color: var(--country-card-btn-bg-hover);
-    /* border: var(--country-card-btn-border-hover); */
     border-color: var(--country-card-btn-bg-hover);
     color: #fff;
 }
 
+/***** LOADING & ERROR STYLE *****/
 .loading.hide,
 .countries-list.hide,
 .error.hide {
@@ -492,7 +479,6 @@ body {
 
 .loading,
 .error {
-    /* background-color: aqua; */
     text-align: center;
     font-size: clamp(1.15rem, 1.8vw, 1.2rem);
 }
@@ -503,27 +489,24 @@ body {
     gap: 8px;
     justify-content: center;
     padding: 2rem 0;
-    /* background-color: aqua; */
 }
 
 .loading-spinner {
     width: 50px;
     height: 50px;
     margin: auto;
-    /* border: 5px solid forestgreen; */
     border-radius: 50%;
     background: conic-gradient(forestgreen 0deg 305deg, transparent 305deg 360deg);
     mask-image: radial-gradient(transparent 0% 54%, black 56% 100%);
     -webkit-mask-image: radial-gradient(transparent 0% 54%, black 56% 100%);
     animation: spin 0.9s linear infinite;
-    /* border-left-color: transparent; */
-    /* background-color: green; */
 }
 
 .loading-text {
     color: var(--text-primary);
 }
 
+/***** LOADING SPINNER ANIMATION *****/
 @keyframes spin {
     
     from {
@@ -534,7 +517,10 @@ body {
     }
 
 }
+/***** END LOADING & ERROR STYLE *****/
 
+
+/***** FOOTER *****/
 .footer {
     border-top: var(--footer-border);
     background-color: var(--bg-primary);
@@ -545,7 +531,6 @@ body {
     flex-direction: column;
     gap: 40px;
     padding: 2.7rem 2rem;
-    /* justify-content: space-between; */
 }
 
 .main-footer .section-1 {
@@ -614,6 +599,7 @@ body {
     color: var(--footer-link-color-hover);
 }
 
+/***** TO TOP BUTTON *****/
 .to-top-btn {
     position: fixed;
     bottom: 25px;
@@ -638,6 +624,7 @@ body {
     pointer-events: visible;
 }
 
+/***** MODAL OVERLAY *****/
 .overlay {
     position: fixed;
     inset: 0;
@@ -658,25 +645,16 @@ body {
     pointer-events: visible;
 }
 
+/***** MODAL DIALOG CONTENT *****/
 .modal {
-    /* display: flex;
-    flex-direction: column;
-    justify-self: center;
-    align-self: center; */
-    /* position: fixed;
-    top: 64px;
-    z-index: 2; */
     width: min(90%, 600px);
     height: 80dvh;
-    /* margin: 0 auto; */
     border-radius: 10px;
-    /* background-color: #fff; */
     overflow: hidden;
     border: var(--modal-border);
 }
 
 .modal-header {
-    /* border-bottom: #b1b1b1; */
     background-color: var(--modal-header-bg);
 }
 
@@ -715,8 +693,6 @@ body {
     max-height: 75dvh;
     background-color: var(--bg-secondary);
     color: var(--text-primary);
-    /* width: 100%; */
-    /* overflow-y: auto; */
 }
 
 .data-country {
@@ -774,17 +750,13 @@ body {
     font-size: clamp(0.83rem, 1.3vw, 0.87rem);
 }
 
-/***** THEME CONFIGURATION *****/
-
+/***** THEME BUTTON CONFIGURATION *****/
 .theme-button {
     border-radius: 23px;
     border: var(--theme-btn-border);
     background-color: transparent;
     padding: 0.2em 0.27rem;
-    /* background-color: aqua; */
     display: flex;
-    /* justify-content: space-between; */
-    /* gap: 8px; */
 }
 
 .theme-button span {
@@ -804,19 +776,14 @@ body {
     color: var(--dark-icon-color);
     transition: 0.1s;
 }
-/* 
-.theme-button .light-icon.is-dar {
-    background-color: transparent;
-    color: ;
-} */
 
 .theme-button .dark-icon.is-dark {
     background-color: var(--dark-icon-bg);
     color: var(--dark-icon-color);
 }
 
-
-
+/* =============================================== */
+/***** RESPONSIVE BREAKPOINT *****/
 @media (min-width: 480px) {
 
     .sort-filter {
@@ -852,7 +819,6 @@ body {
 
     .hero-img {    
         width: 50%;
-        /* background-color: aqua; */
     }
 
     .hero-btn {
@@ -861,20 +827,18 @@ body {
 
     .content {
         padding: 2.5rem 3rem;
-        
     }
     
     .country-name {
         min-height: 50px;
     }
 
-    .see-detail {
+    .view-detail {
         padding: 0.7rem 1.1rem;
     }
 
     .main-footer {
         flex-direction: row;
-        /* gap: 40px; */
         padding: 2.7rem 3.2rem;
         justify-content: space-between;
     }

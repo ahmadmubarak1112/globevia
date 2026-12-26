@@ -38,6 +38,7 @@
 
 </nav>
 
+<!----- HERO ----->
 <header class="hero">
     
     <div class="hero-title">
@@ -56,8 +57,10 @@
 
 </header>
 
+<!----- MAIN CONTENT ----->
 <main class="content" id="content">
 
+    <!----- SEARCH INPUT ----->
     <div class="input">
 
         <form>
@@ -65,6 +68,7 @@
             <input type="text" class="country-input" placeholder="Search for a country...">
         </form>
 
+        <!----- REGION FILTER ----->
         <div class="sort-filter">
 
             <select name="region" class="region-filter">
@@ -75,6 +79,7 @@
                 <option value="Africa">Africa</option>
             </select>
     
+            <!----- SORT BY ----->
             <div class="sortir">
 
                 <select name="sort-by" class="sort">
@@ -90,23 +95,27 @@
 
     </div>
 
+    <!----- COUNTRIES LIST ----->
     <div class="countries-list-container">
 
         <div class="total-country"></div>
         
         <div class="countries-list hide"></div>
 
+        <!----- LOADING ELEMENT ----->
         <div class="loading hide">
             <div class="loading-spinner"></div>
             <div class="loading-text"></div>
         </div>
 
+        <!----- ERROR MESSAGE ----->
         <div class="error hide"></div>
 
     </div>
 
 </main>
 
+<!----- FOOTER ----->
 <footer class="footer">
     
     <div class="main-footer">
@@ -143,10 +152,12 @@
 
 </footer>
 
+<!----- MODAL DIALOG ----->
 <div class="overlay">
 
     <div class="modal">
     
+        <!----- MODAL HEADER ----->
         <div class="modal-header">
     
             <div class="modal-header-container">
@@ -159,6 +170,7 @@
     
         </div>
     
+        <!----- MODAL BODY ----->
         <div class="modal-body">
 
             <img src="" alt="" class="data-country-flag" loading="lazy"></img>

@@ -5,7 +5,6 @@ const loadingSpinner = document.querySelector('.loading-spinner');
 const loadingText = document.querySelector('.loading-text');
 const error = document.querySelector('.error');
 
-
 ///// ASYNCHRONOUS FUNCTION TO FETCH API COUNTRIES 
 let countries;
 
@@ -14,22 +13,14 @@ async function showCountriesList() {
     ///// FULFILLED CONDITION
     try {
 
-        
-
         loading.classList.remove('hide');
         loadingText.textContent = "Loading, please wait..";
     
         const response = await fetch('https://countries.dev/countries');
 
-        if( !response.ok ) {
-
-            throw handleHttpError(response);
-
-        }
+        if( !response.ok ) throw handleHttpError(response);
 
         countries = await response.json();
-
-        console.log(countries); 
     
         renderCountries(countries);
 
@@ -60,7 +51,6 @@ async function showCountriesList() {
     } finally {
 
         loading.classList.add('hide');
-        // loading.classList.remove('hide');
         countriesList.classList.remove('hide');
         loading.textContent = '';
 
@@ -101,13 +91,14 @@ function handleHttpError(response) {
 
     }
 
+    ///// CREATE A STATUS PROPERTY FOR THE ERROR THAT WILL BE SENT TO THE CATCH
     const error = new Error(errorMessage);
     error.status = response.status;
     return error;
 
 }
 
-///// SHOW ERROR
+///// SHOW ERROR FUNCTION
 function showError(message) {
 
     loading.classList.remove('hide');
@@ -122,7 +113,7 @@ function showError(message) {
 
 const totalCountry = document.querySelector('.total-country');
 
-///// RENDER COUNTRIES LIST
+///// RENDER COUNTRIES LIST FUNCTION
 function renderCountries(countryData) {
 
     if( countryData.length === 0 ) {
@@ -179,7 +170,7 @@ function renderCountries(countryData) {
                             
                         </div>
 
-                        <button type="button" class="see-detail">View Details</button>
+                        <button type="button" class="view-detail">View Details</button>
                     </div>
 
                 </div>
@@ -218,15 +209,8 @@ function updateCountriesDisplay(countries) {
                
             let regionMatch;
 
-            if( countryFilter === "all" ) {
-
-                regionMatch = true;
-                
-            } else {
-
-                regionMatch = country.region === countryFilter;
-
-            }
+            if( countryFilter === "all" ) regionMatch = true;
+                else regionMatch = country.region === countryFilter;
 
             return nameMatch && regionMatch;
 
@@ -234,7 +218,6 @@ function updateCountriesDisplay(countries) {
             
     sortBy(filteredCountries);
     renderCountries(sortedCountries);
-    
 
 }
 
@@ -246,8 +229,6 @@ function sortBy(countries) {
     const countriesCopy = [...countries];
 
     const sortByDropdown = sort.value;
-
-    console.log(sortByDropdown);
 
     if( sortByDropdown === "country" ) {
 
@@ -288,27 +269,13 @@ function sortBy(countries) {
 }
 
 ///// SEARCH INPUT EVENT LISTENER
-searchInput.addEventListener('input', () => {
+searchInput.addEventListener('input', () => updateCountriesDisplay(countries) );
 
-        
-
-        updateCountriesDisplay(countries);
-
-});
-
-regionDropdown.addEventListener('change', () => {
-
-    updateCountriesDisplay(countries);
-    
-
-});
+///// REGION DROPDOWN EVENT LISTENER
+regionDropdown.addEventListener('change', () => updateCountriesDisplay(countries) );
 
 ///// SORT EVENT LISTENER
-sort.addEventListener('change', () => {
-
-    updateCountriesDisplay(countries)
-
-});
+sort.addEventListener('change', () => updateCountriesDisplay(countries) );
 
 ///// ASCENDING & DESCENDING BUTTON EVENT LISTENER 
 const ascDescBtn = document.querySelector('.asc-desc-btn');
@@ -341,6 +308,7 @@ const toTopBtn = document.querySelector('.to-top-btn');
 const mainContent = document.querySelector('.content');
 const navbar = document.querySelector('.navbar');
 
+///// WINDOW EVENT LISTENER FOR TOP BUTTON & NAVBAR SCROLL STYLE
 window.addEventListener('scroll', () => {
 
     toTopBtn.classList.toggle('show', window.scrollY > mainContent.offsetTop);
@@ -356,8 +324,6 @@ countriesList.addEventListener('click', (e) => {
 
     const countryCard = e.target.closest('.country-card');
     const seeDetailBtn = e.target.closest('.see-detail');
-    
-    console.log(countryCard);
 
     if( !seeDetailBtn ) return;
 
@@ -466,11 +432,7 @@ countriesList.addEventListener('click', (e) => {
 ///// CLOSE MODAL DIALOG WHEN CLICK ON OVERLAY
 overlay.addEventListener('click', (e) => {
 
-    if( !e.target.closest('.modal') ) {
-
-        overlay.classList.remove('show');
-        
-    }
+    if( !e.target.closest('.modal') ) overlay.classList.remove('show');
     
 });
 
@@ -484,24 +446,14 @@ document.addEventListener('keydown', (e) => {
 ///// MODAL DIALOG CLOSE BUTTON
 const modalCloseBtn = document.querySelector('.modal-close-btn');
 
-modalCloseBtn.addEventListener('click', () => {
-    
-    overlay.classList.remove('show');
-
-});
+modalCloseBtn.addEventListener('click', () => overlay.classList.remove('show') );
 
 ///// CONVERSION BORDER CODE TO COUNTRY NAME
 function getBordersCountries(selectedCountries) {
 
     let countriesBorders = selectedCountries.borders;
 
-    console.log(countriesBorders);
-
-    if( !Array.isArray(countriesBorders)  ) {
-
-        countriesBorders = [];
-    
-    } 
+    if( !Array.isArray(countriesBorders) ) countriesBorders = [];
 
     const borderNames = countriesBorders.map( border => {
 
@@ -516,8 +468,6 @@ function getBordersCountries(selectedCountries) {
 
     });
 
-    console.log(borderNames);
-    
     return borderNames;
 
 }
@@ -530,12 +480,8 @@ const themeIcon = document.querySelector('.theme-icon');
 
 let theme = localStorage.getItem('theme');
 
-if( !theme ) {
-
-    localStorage.setItem('theme', 'light');
-    
-}
-
+///// CHECK DEFAULT THEME
+if( !theme ) localStorage.setItem('theme', 'light');
 
 ///// DARK MODE CONDITION
 if( theme === 'dark' ) {
@@ -558,14 +504,7 @@ themeBtn.addEventListener('click', () => {
         document.documentElement.classList.contains('dark') ? 'dark' : 'light'
     );
 
-    // console.log(dataThemeBtn);
-
 });
-
-
 
 ///// SHOW RESULT FROM FETCH API PROCCESS
 showCountriesList();
-
-
-

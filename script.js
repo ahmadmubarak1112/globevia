@@ -323,13 +323,13 @@ const overlay = document.querySelector('.overlay');
 countriesList.addEventListener('click', (e) => {
 
     const countryCard = e.target.closest('.country-card');
-    const seeDetailBtn = e.target.closest('.see-detail');
+    const viewDetailBtn = e.target.closest('.view-detail');
 
-    if( !seeDetailBtn ) return;
+    if( !viewDetailBtn ) return;
 
     if( !countryCard ) return;
     
-    if( seeDetailBtn ) {
+    if( viewDetailBtn ) {
 
         const dataAlpha3Code = countryCard.dataset.alpha3Code;
         

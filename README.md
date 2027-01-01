@@ -3,7 +3,7 @@
 A responsive country exploration web application built with Vanilla JavaScript and the countries.dev REST API. Explore countries, discover essential information, and navigate country data through interactive search, filtering, and sorting features.
 
 ## Preview
-![Project Preview](./assets/img/screenshoot-web.webp)
+![Project Preview](./img/screenshoot-web.webp)
 
 ## Features
 
